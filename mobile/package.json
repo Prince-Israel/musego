@@ -1,0 +1,15 @@
+{
+  "name": "musego-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Musego Android and iOS apps (Capacitor wrapper around the Musego site)",
+  "scripts": {
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2"
+  }
+}

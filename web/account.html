@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your account — Musego</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="account">
+<header id="nav" class="nav"></header>
+<main class="account">
+  <section class="card profile-head" id="head">
+    <div class="avatar-wrap"><div class="avatar big" id="avatar" aria-label="Profile photo"></div></div>
+    <div class="ph-info"><h1 class="h2" id="hello">Your account</h1><p class="hint-sm" id="phEmail"></p><div id="phBadges"></div>
+      <div class="ph-actions"><label class="btn btn-ghost btn-sm" for="photoInput">Change photo</label><input type="file" id="photoInput" accept="image/*" hidden>
+        <button class="btn btn-ghost btn-sm" id="photoRemove" hidden>Remove photo</button><span class="form-msg" id="photoMsg" role="status"></span></div></div>
+  </section>
+
+  <div class="acct-grid two">
+    <section class="card"><h3>Profile</h3>
+      <form id="profForm" class="form compact">
+        <div class="row2"><div><label class="field-label" for="pf_first">First name</label><input id="pf_first" name="first_name" autocomplete="given-name" required maxlength="60"></div>
+          <div><label class="field-label" for="pf_last">Last name</label><input id="pf_last" name="last_name" autocomplete="family-name" required maxlength="60"></div></div>
+        <label class="field-label" for="pf_email">Email</label><input id="pf_email" name="email" type="email" autocomplete="email" required>
+        <div id="pwNeed" hidden><label class="field-label" for="pf_cur">Current password <small>(needed to change your email)</small></label><input id="pf_cur" name="current_password" type="password" autocomplete="current-password"></div>
+        <label class="field-label" for="pf_ext">Phone</label>
+        <div class="phone"><input id="pf_ext" name="phone_ext" placeholder="+234" autocomplete="tel-country-code" required><input id="pf_phone" name="phone" inputmode="tel" autocomplete="tel-national" required></div>
+        <label class="field-label" for="pf_country">Country</label><select id="pf_country" name="country"></select>
+        <p class="form-msg" id="profMsg" role="status"></p>
+        <button class="btn btn-primary">Save profile</button>
+      </form></section>
+
+    <section class="card"><h3>Account information</h3><dl class="kv" id="info"></dl></section>
+  </div>
+
+  <div class="acct-grid two">
+    <section class="card" id="planCard"></section>
+    <section class="card"><h3>Security</h3>
+      <form id="pwForm" class="form compact">
+        <input type="password" name="current" placeholder="Current password" autocomplete="current-password" required>
+        <input type="password" name="new" placeholder="New password (8+ characters)" autocomplete="new-password" minlength="8" required>
+        <p class="form-msg" id="pwMsg" role="status"></p>
+        <button class="btn btn-ghost">Update password</button>
+      </form></section>
+  </div>
+
+  <section class="card wide"><h3>Billing history</h3><div class="table-wrap"><table class="fx"><thead><tr><th>Date</th><th>Plan</th><th>Amount</th><th>Status</th><th>Reference</th></tr></thead><tbody id="txns"></tbody></table></div></section>
+  <section class="card wide danger-zone"><h3>Delete account</h3><p class="hint-sm">Permanently deletes your account, uploads, generated files, photo and support tickets. Payment records are kept for accounting. This can't be undone.</p>
+    <form id="delForm" class="form compact"><input type="password" name="password" placeholder="Enter your password to confirm" autocomplete="current-password" required><p class="form-msg" id="delMsg" role="status"></p><button class="btn btn-ghost" style="border-color:var(--err);color:var(--err)">Delete my account</button></form></section>
+</main>
+<div id="footer"></div>
+<script src="/js/common.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create account — Musego</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="signup">
+<header id="nav" class="nav"></header>
+<main class="auth-wrap">
+  <div class="auth-card">
+    <h1>Create your account</h1>
+    <p class="sub">Free plan included. Upgrade whenever you like.</p>
+    <form id="form" class="form" novalidate>
+      <div class="row2">
+        <div><label for="first_name">First name</label><input id="first_name" name="first_name" autocomplete="given-name" required maxlength="60"></div>
+        <div><label for="last_name">Last name</label><input id="last_name" name="last_name" autocomplete="family-name" required maxlength="60"></div>
+      </div>
+      <label for="phone">Phone number</label>
+      <div class="phone">
+        <select id="phone_ext" name="phone_ext" aria-label="Country calling code" autocomplete="tel-country-code"></select>
+        <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="8012345678" required>
+      </div>
+      <small id="geoNote" class="hint-sm">Detecting your country…</small>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <label for="password">Password</label>
+      <div class="pw"><input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" id="togglePw" class="link-btn">Show</button></div>
+      <small class="hint-sm">At least 8 characters.</small>
+      <p class="form-msg" id="msg" role="alert"></p>
+      <button class="btn btn-primary btn-block" id="submit">Create account</button>
+    </form>
+    <p class="alt">Already have an account? <a id="loginLink" href="/login">Log in</a></p>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

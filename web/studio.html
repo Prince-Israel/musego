@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Musego Studio: Stem Splitter, Vocal Cleaner, Mastering & Converter</title>
+<meta name="description" content="One studio for stem splitting, vocal noise removal, echo and reverb removal, mixing and mastering, voice cloning and audio conversion. Free to try, no sign-up.">
+<link rel="canonical" href="__SITE__/studio">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="nav" class="nav"></header>
+<main>
+  <section class="studio" id="studio">
+    <div class="section-head">
+      <h1 class="h2">The Musego Studio</h1>
+      <p>Pick a tool, drop in your audio, hit go.</p>
+    </div>
+
+    <div class="usage" id="usage" hidden>
+      <div class="usage-top"><span id="planLabel"></span><span id="usageText"></span></div>
+      <div class="bar"><div id="usageFill"></div></div>
+      <div class="usage-cta" id="usageCta"></div>
+    </div>
+
+    <div class="tabs" role="tablist" id="tabs"></div>
+
+    <div class="panel">
+      <div class="panel-main">
+        <div class="tool-intro"><h3 id="toolTitle"></h3><p id="toolDesc"></p></div>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose audio file">
+          <input type="file" id="fileInput" accept="audio/*,video/*,.wav,.mp3,.flac,.m4a,.aac,.ogg,.aif,.aiff,.wma,.opus,.mkv,.avi">
+          <div class="drop-icon"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
+          <strong id="dropTitle">Drop audio here or click to browse</strong>
+          <span id="dropSub">WAV, MP3, FLAC, M4A, OGG up to 200 MB</span>
+        </div>
+        <ul class="filelist" id="fileList"></ul>
+        <div id="refBox" class="refbox" hidden>
+          <label class="field-label" for="refInput">Reference voice sample <small>(10–60 s of clean speech or singing of the target voice)</small></label>
+          <input type="file" id="refInput" accept="audio/*">
+        </div>
+      </div>
+      <aside class="panel-side">
+        <h4>Options</h4>
+        <div id="options"></div>
+        <button class="btn btn-primary btn-block" id="runBtn" disabled>Process audio</button>
+        <p class="engine" id="engineNote"></p>
+      </aside>
+    </div>
+
+    <div class="progress" id="progress" hidden>
+      <div class="bar"><div id="barFill"></div></div>
+      <div class="progress-row"><span id="progMsg">Starting…</span><span id="progPct">0%</span></div>
+    </div>
+    <div class="alert" id="alert" hidden></div>
+
+    <div class="results" id="results" hidden>
+      <div class="results-head">
+        <h3 id="resTitle">Results</h3>
+        <div class="transport">
+          <button class="btn btn-ghost btn-sm" id="playBtn">▶ Play</button>
+          <button class="btn btn-ghost btn-sm" id="stopBtn">■ Stop</button>
+          <a class="btn btn-primary btn-sm" id="zipBtn" href="#" hidden>Download all (.zip)</a>
+        </div>
+      </div>
+      <div id="notes"></div>
+      <div id="guestPrompt"></div>
+      <div id="tracks"></div>
+      <p class="hint" id="resHint"></p>
+    </div>
+    <div class="library" id="library" hidden>
+      <h3>Your uploads</h3>
+      <p class="hint-sm">Your original songs stay here. Generated files are deleted 3 days after you download them, and you can regenerate them any time <b>without using minutes</b>.</p>
+      <ul id="libList"></ul>
+    </div>
+  </section>
+</main>
+<div id="footer"></div>
+<script src="/js/common.js" defer></script>
+<script src="/js/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+numpy<2          # torch 2.2 requires NumPy 1.x
+scipy
+soundfile
+pyloudnorm
+imageio-ffmpeg        # bundled ffmpeg, no Homebrew needed
+# --- Optional, for studio-grade separation (needs PyTorch) ---
+demucs
+torch==2.2.2
+audio-separator[cpu]     # karaoke model for lead/backing vocal split (installed in .venv)

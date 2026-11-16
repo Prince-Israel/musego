@@ -1,0 +1,14 @@
+.env
+server/data/
+.venv/
+.venv-1/
+release/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+*.aab
+*.apk
+*.zip
+*.keystore
+*.jks

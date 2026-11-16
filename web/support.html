@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support: Contact Musego</title>
+<meta name="description" content="Get help with Musego. Send a support ticket and our team will reply from the dashboard and by email.">
+<link rel="canonical" href="__SITE__/support">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header id="nav" class="nav"></header>
+<main class="account">
+  <h1 class="h2">Support</h1>
+  <p class="sub">Tell us what's wrong and we'll reply here and by email.</p>
+  <div class="acct-grid two">
+    <section class="card" id="newCard">
+      <h3>New ticket</h3>
+      <form id="tForm" class="form compact">
+        <div id="guestFields" hidden>
+          <input name="name" placeholder="Your name" autocomplete="name">
+          <input name="email" type="email" placeholder="Your email" autocomplete="email">
+        </div>
+        <select name="category" aria-label="Category">
+          <option value="general">General question</option><option value="technical">Something isn't working</option>
+          <option value="billing">Billing &amp; payments</option><option value="account">My account</option><option value="feature">Feature request</option>
+        </select>
+        <input name="subject" placeholder="Subject" maxlength="140" required>
+        <textarea name="message" rows="6" placeholder="Describe the problem. Include the file type and tool you used." required></textarea>
+        <p class="form-msg" id="tMsg" role="status"></p>
+        <button class="btn btn-primary">Send ticket</button>
+      </form>
+    </section>
+    <section class="card wide2" id="listCard"><h3>Your tickets</h3><div id="tList"><p class="hint-sm">Log in to see your tickets and replies.</p></div></section>
+  </div>
+  <section class="card wide" id="thread" hidden></section>
+</main>
+<div id="footer"></div>
+<script src="/js/common.js"></script>
+<script src="/js/support.js"></script>
+</body>
+</html>
